@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu</title>
+<style>
+:root{--bg:#0f2e33;--card:#194650;--text:#fbf3e4;--accent:#f2a541}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+main{max-width:640px;margin:0 auto;padding:20px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:20px}
+h1{margin:0;font-size:1.6rem}
+button{font:inherit;background:transparent;color:var(--text);border:1px solid var(--accent);border-radius:8px;padding:4px 12px;cursor:pointer}
+h2{color:var(--accent);margin:24px 0 8px;font-size:1.15rem}
+.item{display:flex;justify-content:space-between;gap:12px;background:var(--card);border-radius:10px;padding:12px 14px;margin-bottom:8px}
+.note{opacity:.7;font-size:.85rem}
+.price{font-weight:700;white-space:nowrap}
+#qr{background:#fff;padding:10px;display:inline-block;border-radius:8px;margin-top:24px}
+#qrwrap{text-align:center}
+</style>
+</head>
+<body>
+<main>
+<header><h1 id="title"></h1><button id="lang">EN</button></header>
+<div id="menu"></div>
+<div id="qrwrap"><div id="qr" hidden></div></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
+<script>
+// Edit menu.json to change the menu. This fallback is used if menu.json can't be loaded.
+var FALLBACK={"name":{"ar":"كافيه المثال","en":"Example Cafe"},"currency":{"ar":"ج.م","en":"EGP"},"sections":[{"title":{"ar":"مشروبات ساخنة","en":"Hot drinks"},"items":[{"name":{"ar":"قهوة تركي","en":"Turkish coffee"},"price":35},{"name":{"ar":"لاتيه","en":"Latte"},"price":55}]}]};
+var data=FALLBACK,lang='ar';
+function t(o){return o&&(o[lang]||o.ar||o.en)||''}
+function render(){
+  document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  document.title=t(data.name);document.getElementById('title').textContent=t(data.name);
+  document.getElementById('lang').textContent=lang==='ar'?'EN':'عربي';
+  var m=document.getElementById('menu');m.innerHTML='';
+  (data.sections||[]).forEach(function(s){
+    var h=document.createElement('h2');h.textContent=t(s.title);m.appendChild(h);
+    (s.items||[]).forEach(function(i){
+      var d=document.createElement('div');d.className='item';
+      var l=document.createElement('div');l.textContent=t(i.name);
+      if(i.note){var n=document.createElement('div');n.className='note';n.textContent=t(i.note);l.appendChild(n)}
+      var p=document.createElement('div');p.className='price';p.textContent=i.price+' '+t(data.currency);
+      d.appendChild(l);d.appendChild(p);m.appendChild(d);
+    });
+  });
+}
+function theme(){var c=data.theme||{},r=document.documentElement.style;
+  ['bg','card','text','accent'].forEach(function(k){if(c[k])r.setProperty('--'+k,c[k])})}
+function qr(){
+  try{if(location.protocol.indexOf('http')!==0||!window.qrcode)return;
+    var q=qrcode(0,'M');q.addData(location.href.split('#')[0]);q.make();
+    var el=document.getElementById('qr');el.innerHTML=q.createSvgTag(4);el.hidden=false;}catch(e){}
+}
+document.getElementById('lang').onclick=function(){lang=lang==='ar'?'en':'ar';render()};
+fetch('menu.json').then(function(r){return r.json()}).then(function(j){data=j}).catch(function(){}).then(function(){theme();render();qr()});
+</script>
+</body>
+</html>

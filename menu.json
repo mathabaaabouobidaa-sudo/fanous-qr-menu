@@ -1,0 +1,21 @@
+{
+  "name": { "ar": "كافيه المثال", "en": "Example Cafe" },
+  "currency": { "ar": "ج.م", "en": "EGP" },
+  "theme": { "bg": "#0f2e33", "card": "#194650", "text": "#fbf3e4", "accent": "#f2a541" },
+  "sections": [
+    {
+      "title": { "ar": "مشروبات ساخنة", "en": "Hot drinks" },
+      "items": [
+        { "name": { "ar": "قهوة تركي", "en": "Turkish coffee" }, "price": 35 },
+        { "name": { "ar": "لاتيه", "en": "Latte" }, "price": 55 },
+        { "name": { "ar": "شاي بالنعناع", "en": "Mint tea" }, "price": 25 }
+      ]
+    },
+    {
+      "title": { "ar": "حلويات", "en": "Desserts" },
+      "items": [
+        { "name": { "ar": "كنافة", "en": "Kunafa" }, "price": 70, "note": { "ar": "قطعة", "en": "per piece" } }
+      ]
+    }
+  ]
+}
